@@ -436,6 +436,14 @@ export const DutyStationForm: React.FC<DutyStationFormProps> = ({
     }
   }, [watchedEmail, watchedOrganization]);
 
+  // Center of the coordinate picker map (fallback when no coordinates are set yet)
+  const watchedLatitude = form.watch('coordinates.latitude');
+  const watchedLongitude = form.watch('coordinates.longitude');
+  const initialMapCenter =
+    watchedLatitude != null && watchedLongitude != null && watchedLatitude !== 0 && watchedLongitude !== 0
+      ? { latitude: watchedLatitude, longitude: watchedLongitude }
+      : { latitude: 20, longitude: 0 };
+
   return (
     <Card>
       <CardContent>
@@ -1166,14 +1174,7 @@ export const DutyStationForm: React.FC<DutyStationFormProps> = ({
                 <Box sx={{ height: 400, border: 1, borderColor: 'divider', borderRadius: 1, overflow: 'hidden' }}>
                   <FormMapPicker
                     onLocationSelect={handleCoordinateSelect}
-                    initialCenter={
-                      form.watch('coordinates.latitude') !== 0 && form.watch('coordinates.longitude') !== 0
-                        ? {
-                            latitude: form.watch('coordinates.latitude'),
-                            longitude: form.watch('coordinates.longitude'),
-                          }
-                        : { latitude: 20, longitude: 0 }
-                    }
+                    initialCenter={initialMapCenter}
                   />
                 </Box>
               </Grid>
